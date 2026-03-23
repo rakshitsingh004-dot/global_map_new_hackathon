@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Globe Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Socket IO -->
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <!-- GSAP for smooth animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+    <div id="globe-container"></div>
+    
+    <!-- UI Overlay container -->
+    <div id="ui-layer">
+        <header class="glass">
+            <h1>Global Disease Surveillance</h1>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search country or disease...">
+            </div>
+        </header>
+        
+        <aside class="dashboard glass">
+            <h2>Global Stats</h2>
+            <div class="stat-card">
+                <span class="label">Total Cases</span>
+                <span id="global-cases" class="value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Active Cases</span>
+                <span id="global-active" class="value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Total Deaths</span>
+                <span id="global-deaths" class="value">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="label">Recovered</span>
+                <span id="global-recovered" class="value">0</span>
+            </div>
+
+            <div class="filters">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label>Disease:</label>
+                    <select id="diseaseFilter">
+                        <option value="all">All Diseases</option>
+                        <option value="COVID-19">COVID-19</option>
+                        <option value="Common Cold">Common Cold</option>
+                        <option value="Fever/Flu">Fever / Flu</option>
+                    </select>
+                </div>
+                <div class="filter-group" style="margin-top: 10px;">
+                    <label>Severity:</label>
+                    <select id="severityFilter">
+                        <option value="all">All</option>
+                        <option value="critical">Critical</option>
+                        <option value="high">High</option>
+                        <option value="moderate">Moderate</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Timeline Slider Overlay -->
+        <div id="timeline-container" class="glass">
+            <span id="timeline-label">Live Data</span>
+            <input type="range" id="timeline-slider" min="0" max="100" value="100">
+        </div>
+
+        <!-- Popup Panel for Hotspot -->
+        <div id="popup-panel" class="glass hidden">
+            <button id="close-popup">×</button>
+            <h2 id="popup-country">Country Name</h2>
+            <div class="severity-badge" id="popup-severity">Severity</div>
+            <div class="details">
+                <p><strong>Cases:</strong> <span id="popup-cases">0</span></p>
+                <p><strong>Active:</strong> <span id="popup-active">0</span></p>
+                <p><strong>Deaths:</strong> <span id="popup-deaths">0</span></p>
+                <p><strong>Recovered:</strong> <span id="popup-recovered">0</span></p>
+            </div>
+            <div class="preventive">
+                <h3>Preventive Measures</h3>
+                <ul>
+                    <li>Wear a mask in crowded areas</li>
+                    <li>Observe hand hygiene</li>
+                    <li>Monitor relevant symptoms</li>
+                </ul>
+            </div>
+            <p class="source-info">Source: WHO / disease.sh<br>Updated: <span id="popup-updated"></span></p>
+        </div>
+    </div>
+
+    <!-- Import Map for Three.js -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
